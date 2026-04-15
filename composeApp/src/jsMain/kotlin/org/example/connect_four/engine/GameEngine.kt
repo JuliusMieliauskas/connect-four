@@ -1,4 +1,6 @@
-package org.example.connect_four
+package org.example.connect_four.engine
+
+import org.example.connect_four.model.*
 
 object GameEngine {
     fun createNewGame(config: GameConfig): GameState {
@@ -120,7 +122,7 @@ object GameEngine {
                     var r = row + dr
                     var c = column + dc
                     while (r in 0 until config.rows && c in 0 until config.columns && state.board[r][c] == winner) {
-                        forward += CellPosition(r, c)
+                        forward.add(CellPosition(r, c))
                         r += dr
                         c += dc
                     }
@@ -145,7 +147,7 @@ object GameEngine {
         var r = origin.row - dr
         var c = origin.column - dc
         while (r in 0 until config.rows && c in 0 until config.columns && board[r][c] == player) {
-            backward += CellPosition(r, c)
+            backward.add(CellPosition(r, c))
             r -= dr
             c -= dc
         }
@@ -154,7 +156,7 @@ object GameEngine {
         r = origin.row
         c = origin.column
         while (r in 0 until config.rows && c in 0 until config.columns && board[r][c] == player) {
-            forward += CellPosition(r, c)
+            forward.add(CellPosition(r, c))
             r += dr
             c += dc
         }
@@ -166,4 +168,3 @@ object GameEngine {
         return board.all { row -> row.all { it != null } }
     }
 }
-

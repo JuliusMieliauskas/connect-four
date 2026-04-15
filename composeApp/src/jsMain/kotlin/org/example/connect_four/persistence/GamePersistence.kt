@@ -1,6 +1,8 @@
-package org.example.connect_four
+package org.example.connect_four.persistence
 
 import kotlinx.browser.window
+import org.example.connect_four.engine.*
+import org.example.connect_four.model.*
 
 private const val storageKey = "connect-four-state-v1"
 
