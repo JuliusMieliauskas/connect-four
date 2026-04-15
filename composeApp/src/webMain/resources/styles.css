@@ -122,19 +122,46 @@ body {
     border-radius: 50%;
     border: 2px solid rgba(15, 23, 42, 0.18);
     box-sizing: border-box;
+    transform: translateY(0);
 }
 
 .cf-piece-empty { background: #e2e8f0; }
 .cf-piece-red { background: #ef4444; }
 .cf-piece-blue { background: #3b82f6; }
 .cf-piece-winning { box-shadow: 0 0 0 4px #fff; }
-.cf-piece-drop { animation: cf-drop 180ms ease-out; }
+.cf-piece-drop {
+    --drop-distance: calc(1 * var(--cell-size));
+    --drop-duration: 180ms;
+    animation: cf-drop var(--drop-duration) cubic-bezier(0.22, 0.9, 0.3, 1);
+    will-change: transform;
+}
 .cf-actions { display: flex; justify-content: center; gap: 10px; }
 
 @keyframes cf-drop {
-    from { transform: translateY(-80%); }
+    from { transform: translateY(calc(-1 * var(--drop-distance))); }
     to { transform: translateY(0); }
 }
+
+.cf-drop-from-row-0 { --drop-distance: calc(1 * var(--cell-size)); --drop-duration: 90ms; }
+.cf-drop-from-row-1 { --drop-distance: calc(2 * var(--cell-size)); --drop-duration: 110ms; }
+.cf-drop-from-row-2 { --drop-distance: calc(3 * var(--cell-size)); --drop-duration: 125ms; }
+.cf-drop-from-row-3 { --drop-distance: calc(4 * var(--cell-size)); --drop-duration: 140ms; }
+.cf-drop-from-row-4 { --drop-distance: calc(5 * var(--cell-size)); --drop-duration: 155ms; }
+.cf-drop-from-row-5 { --drop-distance: calc(6 * var(--cell-size)); --drop-duration: 170ms; }
+.cf-drop-from-row-6 { --drop-distance: calc(7 * var(--cell-size)); --drop-duration: 185ms; }
+.cf-drop-from-row-7 { --drop-distance: calc(8 * var(--cell-size)); --drop-duration: 200ms; }
+.cf-drop-from-row-8 { --drop-distance: calc(9 * var(--cell-size)); --drop-duration: 215ms; }
+.cf-drop-from-row-9 { --drop-distance: calc(10 * var(--cell-size)); --drop-duration: 230ms; }
+.cf-drop-from-row-10 { --drop-distance: calc(11 * var(--cell-size)); --drop-duration: 245ms; }
+.cf-drop-from-row-11 { --drop-distance: calc(12 * var(--cell-size)); --drop-duration: 260ms; }
+.cf-drop-from-row-12 { --drop-distance: calc(13 * var(--cell-size)); --drop-duration: 275ms; }
+.cf-drop-from-row-13 { --drop-distance: calc(14 * var(--cell-size)); --drop-duration: 290ms; }
+.cf-drop-from-row-14 { --drop-distance: calc(15 * var(--cell-size)); --drop-duration: 305ms; }
+.cf-drop-from-row-15 { --drop-distance: calc(16 * var(--cell-size)); --drop-duration: 320ms; }
+.cf-drop-from-row-16 { --drop-distance: calc(17 * var(--cell-size)); --drop-duration: 335ms; }
+.cf-drop-from-row-17 { --drop-distance: calc(18 * var(--cell-size)); --drop-duration: 350ms; }
+.cf-drop-from-row-18 { --drop-distance: calc(19 * var(--cell-size)); --drop-duration: 365ms; }
+.cf-drop-from-row-19 { --drop-distance: calc(20 * var(--cell-size)); --drop-duration: 380ms; }
 
 .cf-cols-4 { --cols: 4; }
 .cf-cols-5 { --cols: 5; }

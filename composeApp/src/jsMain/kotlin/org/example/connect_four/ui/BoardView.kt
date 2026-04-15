@@ -28,7 +28,7 @@ fun BoardView(state: GameState, onDrop: (Int) -> Unit) {
                     Div(attrs = {
                         classes("cf-piece", pieceClass)
                         if (isWinningCell) classes("cf-piece-winning")
-                        if (isLatest) classes("cf-piece-drop")
+                        if (isLatest) classes("cf-piece-drop", "cf-drop-from-row-$row")
                     })
                 }
             }
